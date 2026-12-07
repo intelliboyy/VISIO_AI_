@@ -1,0 +1,82 @@
+{
+ "doc": "enters at t\u22482, stays until t\u224818 \u2192 exactly 1 event at dwell 5 (t\u22487) + `ended` with dwell \u224816 s",
+ "config": {
+  "zones": [
+   {
+    "zone_id": "Z1",
+    "name": "Restricted",
+    "polygon": [
+     [
+      0.3,
+      0.4
+     ],
+     [
+      0.7,
+      0.4
+     ],
+     [
+      0.7,
+      0.9
+     ],
+     [
+      0.3,
+      0.9
+     ]
+    ],
+    "target_classes": [
+     "person"
+    ],
+    "dwell_time_s": 5,
+    "realert_cooldown_s": 60,
+    "severity": "high"
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "path": [
+    [
+     0.1,
+     0.8,
+     0
+    ],
+    [
+     0.5,
+     0.7,
+     4
+    ],
+    [
+     0.5,
+     0.7,
+     16
+    ],
+    [
+     0.9,
+     0.8,
+     20
+    ]
+   ]
+  }
+ ],
+ "duration": 24,
+ "noise": true,
+ "expected": [
+  {
+   "zone_id": "Z1",
+   "track": 1,
+   "earliest_t": 6.5,
+   "latest_t": 8.0
+  }
+ ],
+ "expected_ended": [
+  {
+   "zone_id": "Z1",
+   "track": 1,
+   "dwell_min": 14.5,
+   "dwell_max": 17.0
+  }
+ ],
+ "id": "A_basic",
+ "start_local": "2026-11-11T10:00:00"
+}

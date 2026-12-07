@@ -1,0 +1,72 @@
+{
+ "id": "B_reverse",
+ "doc": "car crosses IN, stops, reverses back OUT; count_once_per_track=true (opt-in, one-way gates) \u2192 IN 1, OUT 0 (first crossing only)",
+ "config": {
+  "lines": [
+   {
+    "line_id": "L1",
+    "name": "Gate",
+    "p1": [
+     0.05,
+     0.55
+    ],
+    "p2": [
+     0.95,
+     0.55
+    ],
+    "in_direction": "left_to_right",
+    "classes": [
+     "car"
+    ],
+    "count_once_per_track": true
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "class": "car",
+   "size": [
+    0.16,
+    0.12
+   ],
+   "path": [
+    [
+     0.5,
+     0.2,
+     0
+    ],
+    [
+     0.5,
+     0.75,
+     3
+    ],
+    [
+     0.5,
+     0.75,
+     5
+    ],
+    [
+     0.5,
+     0.2,
+     8
+    ]
+   ]
+  }
+ ],
+ "duration": 10,
+ "noise": true,
+ "start_local": "2026-11-11T10:00:00",
+ "expected_counts": {
+  "L1": {
+   "in": 1,
+   "out": 0,
+   "by_class": {
+    "car": {
+     "in": 1,
+     "out": 0
+    }
+   }
+  }
+ }
+}

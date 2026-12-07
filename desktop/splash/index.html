@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visio-IT VMS</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { height: 100%; margin: 0; background: #0b0f15; color: #e4ebf4; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { height: 100%; display: grid; place-items: center; text-align: center; }
+  .mark { display: block; width: 96px; height: 96px; margin: 0 auto 14px; }
+  h1 { margin: 0 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+  h1 b { color: #36c5d5; font-weight: 600; }
+  p { margin: 0; color: #8b98a9; }
+  .bar { width: 220px; height: 3px; margin: 22px auto 0; overflow: hidden; border-radius: 3px; background: #1a2430; }
+  .bar i { display: block; width: 40%; height: 100%; background: #36c5d5; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+  .error { display: none; max-width: 520px; margin-top: 18px; padding: 12px 14px; border: 1px solid #f16d7566; border-radius: 6px; background: #f16d7514; color: #f5b5b9; text-align: left; }
+  .error code { color: #e4ebf4; }
+  body.failed .bar { display: none; }
+  body.failed .error { display: block; }
+  @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <img class="mark" src="logo.png" alt="" aria-hidden="true" width="96" height="96">
+    <h1>Visio-IT <b>VMS</b></h1>
+    <p id="status">Starting… the first start checks this PC's hardware and picks the best AI model (about a minute).</p>
+    <div class="bar"><i></i></div>
+    <div class="error" id="error"></div>
+  </div>
+</main>
+<script>
+  // Called by the app (main.rs) if the local service cannot start.
+  window.showError = function (message) {
+    document.body.classList.add('failed');
+    document.getElementById('status').textContent = 'Visio-IT VMS could not start.';
+    document.getElementById('error').textContent = message;
+  };
+</script>
+</body>
+</html>

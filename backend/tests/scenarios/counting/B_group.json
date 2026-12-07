@@ -1,0 +1,101 @@
+{
+ "id": "B_group",
+ "doc": "three people side by side (0.05 apart) cross together \u2192 IN 3",
+ "config": {
+  "lines": [
+   {
+    "line_id": "L1",
+    "name": "Gate",
+    "p1": [
+     0.05,
+     0.55
+    ],
+    "p2": [
+     0.95,
+     0.55
+    ],
+    "in_direction": "left_to_right",
+    "classes": [
+     "person"
+    ]
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.45,
+     0.25,
+     0
+    ],
+    [
+     0.45,
+     0.85,
+     5
+    ]
+   ]
+  },
+  {
+   "track": 2,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.5,
+     0.25,
+     0
+    ],
+    [
+     0.5,
+     0.85,
+     5
+    ]
+   ]
+  },
+  {
+   "track": 3,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.55,
+     0.25,
+     0
+    ],
+    [
+     0.55,
+     0.85,
+     5
+    ]
+   ]
+  }
+ ],
+ "duration": 7,
+ "noise": true,
+ "start_local": "2026-11-11T10:00:00",
+ "expected_counts": {
+  "L1": {
+   "in": 3,
+   "out": 0,
+   "by_class": {
+    "person": {
+     "in": 3,
+     "out": 0
+    }
+   }
+  }
+ }
+}

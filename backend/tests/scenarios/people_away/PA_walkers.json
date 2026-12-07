@@ -1,0 +1,109 @@
+{
+ "id": "PA_walkers",
+ "doc": "colleagues walk through the room all day (never seats), two people leave 12 min \u2192 1 event",
+ "start_local": "2026-11-16T10:00:00",
+ "duration": 1600,
+ "fps": [
+  1,
+  2
+ ],
+ "noise": true,
+ "config": {
+  "away_after_min": 10,
+  "min_people_away": 2
+ },
+ "people": [
+  {
+   "x": 0.12,
+   "leaves": []
+  },
+  {
+   "x": 0.27,
+   "leaves": [
+    [
+     700,
+     1500
+    ]
+   ]
+  },
+  {
+   "x": 0.42,
+   "leaves": []
+  },
+  {
+   "x": 0.57,
+   "leaves": [
+    [
+     700,
+     1500
+    ]
+   ]
+  },
+  {
+   "x": 0.72,
+   "leaves": []
+  },
+  {
+   "x": 0.87,
+   "leaves": []
+  }
+ ],
+ "walkers": [
+  {
+   "start": 100,
+   "speed": 0.12
+  },
+  {
+   "start": 250,
+   "speed": 0.12
+  },
+  {
+   "start": 400,
+   "speed": 0.12
+  },
+  {
+   "start": 550,
+   "speed": 0.12
+  },
+  {
+   "start": 700,
+   "speed": 0.12
+  },
+  {
+   "start": 850,
+   "speed": 0.12
+  },
+  {
+   "start": 1000,
+   "speed": 0.12
+  },
+  {
+   "start": 1150,
+   "speed": 0.12
+  },
+  {
+   "start": 1300,
+   "speed": 0.12
+  },
+  {
+   "start": 1450,
+   "speed": 0.12
+  }
+ ],
+ "visitor": null,
+ "occlusion": null,
+ "expected": [
+  {
+   "kind": "created",
+   "earliest_t": 1295,
+   "latest_t": 1320,
+   "people_away": 2
+  },
+  {
+   "kind": "ended",
+   "earliest_t": 1500,
+   "latest_t": 1515
+  }
+ ],
+ "expected_seats": 6
+}

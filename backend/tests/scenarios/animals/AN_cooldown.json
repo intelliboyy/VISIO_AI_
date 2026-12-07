@@ -1,0 +1,30 @@
+{
+  "doc": "Cooldown: dog triggers event, leaves for clear_s (ended), re-enters within cooldown → no second created event.",
+  "start_local": "2026-11-14T10:00:00",
+  "duration": 15,
+  "fps": [2, 5, 10],
+  "config": {
+    "target_classes": ["cat", "dog", "bird"],
+    "class_params": {"cat": {"conf": 0.45, "min_area": 0.0008},
+                     "dog": {"conf": 0.45, "min_area": 0.0010},
+                     "bird": {"conf": 0.30, "min_area": 0.0001}},
+    "presence": {"hits": 2, "window_s": 2.0, "clear_s": 3.0},
+    "cooldown_s": 15,
+    "ignore_zones": [],
+    "zones": [],
+    "suppress_person_overlap": 0.7,
+    "static_suppress_s": 600,
+    "severity": {"cat": "low", "dog": "medium", "bird": "low"}
+  },
+  "script": [
+    {"track": 1, "class": "dog", "size": [0.06, 0.08],
+     "path": [[0.5, 0.5, 0.0], [0.5, 0.5, 3.0], [0.5, 0.5, 15.0]],
+     "gaps": [[3.0, 7.0]]}
+  ],
+  "expected": [
+    {"class": "dog", "earliest_t": 0.2, "latest_t": 2.0}
+  ],
+  "expected_ended": [
+    {"class": "dog"}
+  ]
+}

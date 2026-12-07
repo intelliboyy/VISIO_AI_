@@ -1,0 +1,99 @@
+{
+ "doc": "stands in an exclusion cut-out for 20 s \u2192 0 events; a second person in the zone proper \u2192 1 event",
+ "config": {
+  "zones": [
+   {
+    "zone_id": "Z1",
+    "name": "Restricted",
+    "polygon": [
+     [
+      0.3,
+      0.4
+     ],
+     [
+      0.7,
+      0.4
+     ],
+     [
+      0.7,
+      0.9
+     ],
+     [
+      0.3,
+      0.9
+     ]
+    ],
+    "target_classes": [
+     "person"
+    ],
+    "dwell_time_s": 5,
+    "realert_cooldown_s": 60,
+    "severity": "high",
+    "exclusions": [
+     [
+      [
+       0.35,
+       0.45
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.5,
+       0.65
+      ],
+      [
+       0.35,
+       0.65
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "path": [
+    [
+     0.42,
+     0.55,
+     0
+    ],
+    [
+     0.42,
+     0.55,
+     20
+    ]
+   ]
+  },
+  {
+   "track": 2,
+   "path": [
+    [
+     0.6,
+     0.85,
+     0
+    ],
+    [
+     0.6,
+     0.85,
+     20
+    ]
+   ]
+  }
+ ],
+ "duration": 22,
+ "noise": true,
+ "expected": [
+  {
+   "zone_id": "Z1",
+   "track": 2,
+   "earliest_t": 4.5,
+   "latest_t": 6.0
+  }
+ ],
+ "id": "A_exclusion",
+ "start_local": "2026-11-11T10:00:00"
+}

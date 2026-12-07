@@ -1,0 +1,76 @@
+{
+ "doc": "night window Tue 22:00\u201306:00; person enters Tue 23:59:58, stays past midnight \u2192 1 event (window continues into Wednesday)",
+ "config": {
+  "zones": [
+   {
+    "zone_id": "Z1",
+    "name": "Restricted",
+    "polygon": [
+     [
+      0.3,
+      0.4
+     ],
+     [
+      0.7,
+      0.4
+     ],
+     [
+      0.7,
+      0.9
+     ],
+     [
+      0.3,
+      0.9
+     ]
+    ],
+    "target_classes": [
+     "person"
+    ],
+    "dwell_time_s": 5,
+    "realert_cooldown_s": 60,
+    "severity": "high",
+    "schedule": {
+     "always": false,
+     "windows": [
+      {
+       "days": [
+        2
+       ],
+       "from": "22:00",
+       "to": "06:00"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "start_local": "2026-11-10T23:59:58",
+ "script": [
+  {
+   "track": 1,
+   "path": [
+    [
+     0.5,
+     0.7,
+     0
+    ],
+    [
+     0.5,
+     0.7,
+     15
+    ]
+   ]
+  }
+ ],
+ "duration": 16,
+ "noise": true,
+ "expected": [
+  {
+   "zone_id": "Z1",
+   "track": 1,
+   "earliest_t": 4.5,
+   "latest_t": 6.0
+  }
+ ],
+ "id": "A_schedule_overnight"
+}

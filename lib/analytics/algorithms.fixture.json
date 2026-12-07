@@ -1,0 +1,2008 @@
+[
+ {
+  "id": "noop",
+  "name": "No-op (pipeline test)",
+  "editor": "none",
+  "description": "Runs the full analytics pipeline (ingest, scheduler, session) without a model. For capacity tests.",
+  "required_classes": [],
+  "typical_fps": 5.0,
+  "needs_spatial_config": false,
+  "caveats": [
+   "Produces no detections or events.",
+   "Inference cost is simulated by `simulated_infer_ms`."
+  ],
+  "config_schema": {
+   "type": "object",
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "simulated_infer_ms": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 2000
+    }
+   }
+  },
+  "defaults": {
+   "version": 1,
+   "simulated_infer_ms": 50
+  },
+  "overlay_kinds": [],
+  "available": true
+ },
+ {
+  "id": "object_detection",
+  "name": "Object detection (preview)",
+  "editor": "none",
+  "description": "Runs the YOLOX detector and streams boxes for displayed cameras. No tracking, no events.",
+  "required_classes": [
+   "person",
+   "car",
+   "truck",
+   "bus",
+   "motorcycle",
+   "bicycle"
+  ],
+  "typical_fps": 2.0,
+  "needs_spatial_config": false,
+  "caveats": [
+   "Preview only: produces no events.",
+   "Accuracy depends on the model size chosen for the hardware (default yolox_nano)."
+  ],
+  "config_schema": {
+   "type": "object",
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Detect",
+     "x-order": 1,
+     "x-essential": true,
+     "x-presets": [
+      {
+       "label": "People",
+       "value": [
+        "person"
+       ]
+      },
+      {
+       "label": "People + vehicles",
+       "value": [
+        "person",
+        "car",
+        "truck",
+        "bus",
+        "motorcycle",
+        "bicycle"
+       ]
+      },
+      {
+       "label": "Vehicles",
+       "value": [
+        "car",
+        "truck",
+        "bus",
+        "motorcycle",
+        "bicycle"
+       ]
+      }
+     ]
+    },
+    "min_confidence": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 0.99,
+     "title": "Minimum confidence",
+     "x-order": 10
+    }
+   }
+  },
+  "defaults": {
+   "version": 1,
+   "classes": [
+    "person",
+    "car",
+    "truck",
+    "bus",
+    "motorcycle",
+    "bicycle"
+   ],
+   "min_confidence": 0.4
+  },
+  "overlay_kinds": [
+   "objects"
+  ],
+  "available": true
+ },
+ {
+  "id": "restricted_zone_intrusion",
+  "name": "Restricted Zone Intrusion",
+  "editor": "polygon_zone",
+  "description": "A tracked person/vehicle stays inside a drawn zone for at least the dwell time.",
+  "required_classes": [
+   "person"
+  ],
+  "typical_fps": 5.0,
+  "needs_spatial_config": true,
+  "caveats": [
+   "The foot point (bottom-centre of the box) decides presence by default; a person standing on the boundary counts as outside.",
+   "Tracking IDs can switch in dense crowds or long occlusions; a switch restarts that person's dwell clock.",
+   "Accuracy depends on the detector size chosen for the hardware (default yolox_nano)."
+  ],
+  "config_schema": {
+   "type": "object",
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "dwell_time_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3600,
+     "title": "Alert after someone stays",
+     "x-order": 1,
+     "x-essential": true,
+     "x-unit": "s"
+    },
+    "target_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Detect",
+     "x-order": 2,
+     "x-essential": true,
+     "x-presets": [
+      {
+       "label": "People",
+       "value": [
+        "person"
+       ]
+      },
+      {
+       "label": "People + vehicles",
+       "value": [
+        "person",
+        "car",
+        "truck",
+        "bus",
+        "motorcycle"
+       ]
+      },
+      {
+       "label": "Vehicles",
+       "value": [
+        "car",
+        "truck",
+        "bus",
+        "motorcycle"
+       ]
+      }
+     ]
+    },
+    "realert_cooldown_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 86400,
+     "title": "Re-alert cooldown",
+     "x-order": 10,
+     "x-unit": "s"
+    },
+    "presence_rule": {
+     "enum": [
+      "bottom_center",
+      "bbox_center",
+      "bbox_overlap"
+     ],
+     "title": "Inside means",
+     "x-order": 11,
+     "x-labels": {
+      "bottom_center": "Feet inside the area",
+      "bbox_center": "Body centre inside",
+      "bbox_overlap": "Box overlaps the area"
+     }
+    },
+    "min_overlap_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100,
+     "title": "Minimum overlap (box overlap rule)",
+     "x-order": 12,
+     "x-unit": "%"
+    },
+    "require_motion": {
+     "type": "boolean",
+     "title": "Ignore objects that never move",
+     "x-order": 13,
+     "description": "Suppresses static false detections (posters, statues); a person already standing still when monitoring starts is counted once they move."
+    },
+    "track_lost_grace_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 30,
+     "title": "Keep the timer through gaps up to",
+     "x-order": 14,
+     "x-unit": "s"
+    },
+    "min_confidence": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 0.99,
+     "title": "Minimum confidence",
+     "x-order": 15
+    },
+    "severity": {
+     "enum": [
+      "info",
+      "low",
+      "medium",
+      "high",
+      "critical"
+     ],
+     "title": "Severity",
+     "x-order": 60,
+     "x-labels": {
+      "info": "Info",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+     }
+    },
+    "schedule": {
+     "type": "object",
+     "properties": {
+      "always": {
+       "type": "boolean"
+      },
+      "windows": {
+       "type": "array"
+      }
+     },
+     "title": "Active hours",
+     "x-order": 61,
+     "x-widget": "schedule"
+    },
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "zone_id",
+       "polygon"
+      ],
+      "properties": {
+       "zone_id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "polygon": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "minItems": 3
+       },
+       "exclusions": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "minItems": 3
+        }
+       },
+       "target_classes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1
+       },
+       "dwell_time_s": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 3600
+       },
+       "presence_rule": {
+        "enum": [
+         "bottom_center",
+         "bbox_center",
+         "bbox_overlap"
+        ]
+       },
+       "min_overlap_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "realert_cooldown_s": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 86400
+       },
+       "severity": {
+        "enum": [
+         "info",
+         "low",
+         "medium",
+         "high",
+         "critical"
+        ]
+       },
+       "schedule": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "defaults": {
+   "version": 1,
+   "zones": [],
+   "min_confidence": 0.4,
+   "track_lost_grace_s": 2.0,
+   "target_classes": [
+    "person"
+   ],
+   "dwell_time_s": 5,
+   "presence_rule": "bottom_center",
+   "min_overlap_pct": 30,
+   "realert_cooldown_s": 60,
+   "severity": "high",
+   "schedule": {
+    "always": true,
+    "windows": []
+   },
+   "require_motion": false
+  },
+  "overlay_kinds": [
+   "zones",
+   "objects"
+  ],
+  "available": true
+ },
+ {
+  "id": "line_counting",
+  "name": "Vehicle & Person Counting",
+  "editor": "counting_line",
+  "description": "Counts people and vehicles crossing a directional line, per class (IN / OUT).",
+  "required_classes": [
+   "person",
+   "car",
+   "truck",
+   "bus",
+   "motorcycle"
+  ],
+  "typical_fps": 8.0,
+  "needs_spatial_config": true,
+  "caveats": [
+   "Needs \u2265 5 analysed fps for vehicles at gate speed; people at walking pace count reliably from ~2 fps.",
+   "A track is counted when its foot point crosses the line segment; objects that only touch the line are not counted.",
+   "Very long occlusions (> 3 s) can split a track; a split never double-counts but the hidden crossing may be missed."
+  ],
+  "config_schema": {
+   "type": "object",
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Count",
+     "x-order": 1,
+     "x-essential": true,
+     "x-presets": [
+      {
+       "label": "People",
+       "value": [
+        "person"
+       ]
+      },
+      {
+       "label": "People + vehicles",
+       "value": [
+        "person",
+        "car",
+        "truck",
+        "bus",
+        "motorcycle"
+       ]
+      },
+      {
+       "label": "Vehicles",
+       "value": [
+        "car",
+        "truck",
+        "bus",
+        "motorcycle"
+       ]
+      }
+     ]
+    },
+    "in_direction": {
+     "enum": [
+      "left_to_right",
+      "right_to_left"
+     ],
+     "title": "IN means",
+     "x-order": 2,
+     "x-essential": true,
+     "description": "For the middle-of-frame line. A drawn line has its own direction (flip it in the line editor).",
+     "x-labels": {
+      "left_to_right": "Moving down",
+      "right_to_left": "Moving up"
+     }
+    },
+    "count_mode": {
+     "enum": [
+      "in",
+      "out",
+      "both"
+     ],
+     "title": "Count",
+     "x-order": 10,
+     "x-labels": {
+      "both": "IN and OUT",
+      "in": "IN only",
+      "out": "OUT only"
+     }
+    },
+    "count_once_per_track": {
+     "type": "boolean",
+     "title": "Count each person/vehicle only once",
+     "x-order": 11,
+     "description": "For one-way gates: ignores people walking back."
+    },
+    "daily_reset": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+     "title": "Reset counters daily at",
+     "x-order": 12,
+     "x-widget": "time"
+    },
+    "min_confidence": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 0.99,
+     "title": "Minimum confidence",
+     "x-order": 13
+    },
+    "debounce_px_norm": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.1
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "line_id",
+       "p1",
+       "p2"
+      ],
+      "properties": {
+       "line_id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "p1": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "p2": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "in_direction": {
+        "enum": [
+         "left_to_right",
+         "right_to_left"
+        ]
+       },
+       "classes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1
+       },
+       "count_mode": {
+        "enum": [
+         "in",
+         "out",
+         "both"
+        ]
+       },
+       "count_once_per_track": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  },
+  "defaults": {
+   "version": 1,
+   "lines": [],
+   "min_confidence": 0.4,
+   "daily_reset": "00:00",
+   "debounce_px_norm": 0.01,
+   "in_direction": "left_to_right",
+   "classes": [
+    "person",
+    "car",
+    "truck",
+    "bus",
+    "motorcycle"
+   ],
+   "count_mode": "both",
+   "count_once_per_track": false
+  },
+  "overlay_kinds": [
+   "lines",
+   "objects"
+  ],
+  "available": true
+ },
+ {
+  "id": "phone_usage",
+  "name": "Mobile Phone Usage",
+  "editor": "phone",
+  "description": "Phone held by a person for a sustained time.",
+  "required_classes": [
+   "person",
+   "cell phone"
+  ],
+  "typical_fps": 2,
+  "needs_spatial_config": false,
+  "caveats": [
+   "A visible phone is not proof of use.",
+   "Accuracy depends on camera distance."
+  ],
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "const": 1
+    }
+   },
+   "required": [
+    "version"
+   ]
+  },
+  "defaults": {
+   "version": 1
+  },
+  "overlay_kinds": [
+   "objects",
+   "alerts"
+  ],
+  "available": false
+ },
+ {
+  "id": "inactivity",
+  "name": "Inactivity / Sleeping",
+  "editor": "inactivity",
+  "description": "Person motionless at a post for a long time.",
+  "required_classes": [
+   "person"
+  ],
+  "typical_fps": 1,
+  "needs_spatial_config": true,
+  "caveats": [
+   "Inactivity is not proof of sleeping: events are for review."
+  ],
+  "config_schema": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "const": 1
+    }
+   },
+   "required": [
+    "version"
+   ]
+  },
+  "defaults": {
+   "version": 1
+  },
+  "overlay_kinds": [
+   "objects",
+   "zones"
+  ],
+  "available": false
+ },
+ {
+  "id": "forklift_proximity",
+  "name": "Forklift\u2013Pedestrian Proximity",
+  "editor": "proximity",
+  "description": "Warns when a person is too close to a forklift / vehicle (warning, then danger).",
+  "required_classes": [
+   "person",
+   "truck",
+   "bus",
+   "car"
+  ],
+  "typical_fps": 8.0,
+  "needs_spatial_config": false,
+  "caveats": [
+   "COCO has no forklift class: trucks, buses and cars stand in as hazards until a forklift-trained detector is installed.",
+   "Distance is measured in the image (approximate, not metres) until a ground-plane calibration exists.",
+   "Both objects move: \u2265 8 analysed fps is recommended (spec); below that alerts arrive later."
+  ],
+  "config_schema": {
+   "type": "object",
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "classes": {
+     "type": "object",
+     "properties": {
+      "hazard": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1,
+       "title": "Hazards",
+       "x-order": 1,
+       "x-essential": true,
+       "x-presets": [
+        {
+         "label": "Trucks + buses",
+         "value": [
+          "truck",
+          "bus"
+         ]
+        },
+        {
+         "label": "All vehicles",
+         "value": [
+          "truck",
+          "bus",
+          "car"
+         ]
+        }
+       ]
+      },
+      "protected": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      }
+     }
+    },
+    "thresholds": {
+     "type": "object",
+     "properties": {
+      "warning": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 50,
+       "title": "Warning distance",
+       "x-order": 2,
+       "x-essential": true,
+       "x-unit": "\u00d7 vehicle width"
+      },
+      "danger": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 50,
+       "title": "Danger distance",
+       "x-order": 3,
+       "x-essential": true,
+       "x-unit": "\u00d7 vehicle width"
+      }
+     }
+    },
+    "distance_mode": {
+     "enum": [
+      "relative",
+      "pixels_norm",
+      "metres"
+     ],
+     "title": "Distance measured in",
+     "x-order": 10,
+     "x-labels": {
+      "relative": "Vehicle widths (approximate)",
+      "pixels_norm": "Fraction of the picture",
+      "metres": "Metres (needs calibration)"
+     }
+    },
+    "persistence_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 60,
+     "title": "Must last at least",
+     "x-order": 11,
+     "x-unit": "s"
+    },
+    "persistence_frames": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100,
+     "title": "\u2026and at least",
+     "x-order": 12,
+     "x-unit": "frames"
+    },
+    "clear_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 300,
+     "title": "Clear after",
+     "x-order": 13,
+     "x-unit": "s"
+    },
+    "clear_margin": {
+     "type": "number",
+     "minimum": 1.0,
+     "maximum": 5.0
+    },
+    "min_confidence": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 0.99,
+     "title": "Minimum confidence",
+     "x-order": 14
+    },
+    "cooldown_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 86400,
+     "title": "Re-alert cooldown",
+     "x-order": 15,
+     "x-unit": "s"
+    },
+    "risk_zones": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "zone_id",
+       "polygon"
+      ],
+      "properties": {
+       "zone_id": {
+        "type": "string"
+       },
+       "type": {
+        "enum": [
+         "pedestrian_walkway"
+        ]
+       },
+       "polygon": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "minItems": 3
+       }
+      }
+     }
+    },
+    "calibration": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "severity_map": {
+     "type": "object",
+     "properties": {
+      "warning": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Warning severity",
+       "x-order": 60,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      },
+      "danger": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Danger severity",
+       "x-order": 61,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      }
+     }
+    }
+   }
+  },
+  "defaults": {
+   "version": 1,
+   "classes": {
+    "hazard": [
+     "truck",
+     "bus",
+     "car"
+    ],
+    "protected": [
+     "person"
+    ]
+   },
+   "distance_mode": "relative",
+   "thresholds": {
+    "warning": 2.0,
+    "danger": 1.0
+   },
+   "persistence_s": 0.6,
+   "persistence_frames": 2,
+   "clear_s": 1.0,
+   "clear_margin": 1.15,
+   "min_confidence": 0.4,
+   "cooldown_s": 10.0,
+   "risk_zones": [],
+   "calibration": null,
+   "severity_map": {
+    "warning": "medium",
+    "danger": "critical"
+   }
+  },
+  "overlay_kinds": [
+   "links",
+   "objects"
+  ],
+  "available": true
+ },
+ {
+  "id": "animals",
+  "name": "Animals (cat / dog / bird)",
+  "editor": "none",
+  "description": "Detects cats, dogs and birds in the industrial area.",
+  "required_classes": [
+   "person",
+   "cat",
+   "dog",
+   "bird"
+  ],
+  "typical_fps": 5.0,
+  "needs_spatial_config": false,
+  "caveats": [
+   "Small/fast animals (birds) may be missed; night IR lowers accuracy.",
+   "Occlusion and distance reduce recall; a visible animal is not proof of behaviour."
+  ],
+  "config_schema": {
+   "type": "object",
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "target_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Animals",
+     "x-order": 1,
+     "x-essential": true,
+     "x-presets": [
+      {
+       "label": "Cats, dogs, birds",
+       "value": [
+        "cat",
+        "dog",
+        "bird"
+       ]
+      },
+      {
+       "label": "Cats + dogs",
+       "value": [
+        "cat",
+        "dog"
+       ]
+      },
+      {
+       "label": "Birds",
+       "value": [
+        "bird"
+       ]
+      }
+     ]
+    },
+    "presence": {
+     "type": "object",
+     "properties": {
+      "hits": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100,
+       "title": "Seen at least",
+       "x-order": 10,
+       "x-unit": "times"
+      },
+      "window_s": {
+       "type": "number",
+       "minimum": 0.1,
+       "maximum": 300,
+       "title": "\u2026within",
+       "x-order": 11,
+       "x-unit": "s"
+      },
+      "clear_s": {
+       "type": "number",
+       "minimum": 0.1,
+       "maximum": 3600,
+       "title": "Gone after not seen for",
+       "x-order": 12,
+       "x-unit": "s"
+      }
+     }
+    },
+    "cooldown_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 86400,
+     "title": "Re-alert cooldown",
+     "x-order": 13,
+     "x-unit": "s"
+    },
+    "suppress_person_overlap": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "title": "Ignore pets mostly inside a person box",
+     "x-order": 14,
+     "description": "Bags and backpacks are often misread as pets."
+    },
+    "static_suppress_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 86400,
+     "title": "Mute animals that never move after",
+     "x-order": 15,
+     "x-unit": "s"
+    },
+    "class_params": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "conf": {
+        "type": "number",
+        "minimum": 0.05,
+        "maximum": 0.99
+       },
+       "min_area": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1.0
+       }
+      }
+     }
+    },
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "minItems": 3
+     }
+    },
+    "ignore_zones": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "minItems": 3
+     }
+    },
+    "severity": {
+     "type": "object",
+     "properties": {
+      "dog": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Dog severity",
+       "x-order": 60,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      },
+      "cat": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Cat severity",
+       "x-order": 61,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      },
+      "bird": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Bird severity",
+       "x-order": 62,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      }
+     }
+    }
+   }
+  },
+  "defaults": {
+   "version": 1,
+   "target_classes": [
+    "cat",
+    "dog",
+    "bird"
+   ],
+   "class_params": {
+    "cat": {
+     "conf": 0.45,
+     "min_area": 0.0008
+    },
+    "dog": {
+     "conf": 0.45,
+     "min_area": 0.001
+    },
+    "bird": {
+     "conf": 0.3,
+     "min_area": 0.0001
+    }
+   },
+   "presence": {
+    "hits": 3,
+    "window_s": 3.0,
+    "clear_s": 10.0
+   },
+   "cooldown_s": 60.0,
+   "ignore_zones": [],
+   "zones": [],
+   "suppress_person_overlap": 0.7,
+   "static_suppress_s": 600.0,
+   "severity": {
+    "cat": "low",
+    "dog": "medium",
+    "bird": "low"
+   }
+  },
+  "overlay_kinds": [
+   "objects"
+  ],
+  "available": true
+ },
+ {
+  "id": "vacant_seats",
+  "name": "People away from desks",
+  "editor": "polygon_zone",
+  "description": "Learns where people sit; alerts when y or more people have been away from their seats for more than x minutes.",
+  "required_classes": [
+   "person"
+  ],
+  "typical_fps": 1.0,
+  "needs_spatial_config": false,
+  "caveats": [
+   "Seats are learned from where people sit still: the first minutes after starting are a learning period.",
+   "Set working hours (schedule); otherwise everyone going home is reported as people away.",
+   "Accuracy depends on camera angle; people fully hidden behind monitors for longer than the grace time count as away."
+  ],
+  "config_schema": {
+   "type": "object",
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "away_after_min": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 1440,
+     "title": "Alert when people are away longer than",
+     "x-order": 1,
+     "x-essential": true,
+     "x-unit": "min"
+    },
+    "min_people_away": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 500,
+     "title": "\u2026and at least this many people are away",
+     "x-order": 2,
+     "x-essential": true,
+     "x-unit": "people"
+    },
+    "schedule": {
+     "type": "object",
+     "properties": {
+      "always": {
+       "type": "boolean"
+      },
+      "windows": {
+       "type": "array"
+      }
+     },
+     "title": "Working hours",
+     "x-order": 3,
+     "x-essential": true,
+     "description": "Outside working hours nobody is reported (people going home).",
+     "x-widget": "schedule"
+    },
+    "seat_learn_s": {
+     "type": "number",
+     "minimum": 5,
+     "maximum": 3600,
+     "title": "Learn a seat after someone sits still for",
+     "x-order": 10,
+     "x-unit": "s"
+    },
+    "establish_min": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 600,
+     "title": "A seat counts after it was used for",
+     "x-order": 11,
+     "x-unit": "min",
+     "description": "Visitors who sit briefly never count."
+    },
+    "return_grace_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 600,
+     "title": "Hidden behind a monitor up to",
+     "x-order": 12,
+     "x-unit": "s",
+     "description": "Longer than this without being seen = left the seat."
+    },
+    "occupied_after_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 600,
+     "title": "Back at the seat after",
+     "x-order": 13,
+     "x-unit": "s"
+    },
+    "forget_after_h": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 168,
+     "title": "Forget seats empty for",
+     "x-order": 14,
+     "x-unit": "h"
+    },
+    "min_confidence": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 0.99,
+     "title": "Minimum confidence",
+     "x-order": 15
+    },
+    "max_moving_speed": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 10
+    },
+    "area": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "minItems": 3
+      }
+     ]
+    },
+    "severity": {
+     "enum": [
+      "info",
+      "low",
+      "medium",
+      "high",
+      "critical"
+     ],
+     "title": "Severity",
+     "x-order": 60,
+     "x-labels": {
+      "info": "Info",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+     }
+    }
+   }
+  },
+  "defaults": {
+   "version": 1,
+   "area": null,
+   "away_after_min": 10.0,
+   "min_people_away": 2,
+   "seat_learn_s": 30.0,
+   "occupied_after_s": 5.0,
+   "return_grace_s": 20.0,
+   "establish_min": 2.0,
+   "forget_after_h": 8.0,
+   "max_moving_speed": 0.04,
+   "min_confidence": 0.35,
+   "severity": "medium",
+   "schedule": {
+    "always": true,
+    "windows": []
+   }
+  },
+  "overlay_kinds": [
+   "seats",
+   "objects"
+  ],
+  "available": true
+ },
+ {
+  "id": "fire_smoke",
+  "name": "Smoke & Fire",
+  "editor": "fire_smoke",
+  "description": "Flame / smoke detection with persistence (supplementary alert only).",
+  "required_classes": [
+   "fire",
+   "smoke"
+  ],
+  "typical_fps": 1.0,
+  "needs_spatial_config": false,
+  "caveats": [
+   "Supplementary alert only: never a replacement for certified smoke/heat detectors.",
+   "Needs a fire/smoke ONNX model (VMS_FIRE_SMOKE_MODEL or models/fire_smoke.onnx); none ships with the demo.",
+   "Welding, steam and sun glare are look-alikes: draw exclusion masks over known sources."
+  ],
+  "config_schema": {
+   "type": "object",
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "fire": {
+     "type": "object",
+     "properties": {
+      "enabled": {
+       "type": "boolean",
+       "title": "Detect fire",
+       "x-order": 1,
+       "x-essential": true
+      },
+      "enter_conf": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 0.99,
+       "title": "Fire confidence to alert",
+       "x-order": 11
+      },
+      "keep_conf": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 0.99
+      },
+      "min_confidence": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 0.99
+      }
+     }
+    },
+    "smoke": {
+     "type": "object",
+     "properties": {
+      "enabled": {
+       "type": "boolean",
+       "title": "Detect smoke",
+       "x-order": 2,
+       "x-essential": true
+      },
+      "enter_conf": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 0.99,
+       "title": "Smoke confidence to alert",
+       "x-order": 12
+      },
+      "keep_conf": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 0.99
+      },
+      "min_confidence": {
+       "type": "number",
+       "minimum": 0.05,
+       "maximum": 0.99
+      }
+     }
+    },
+    "min_persistence_s": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 300,
+     "title": "Must persist for",
+     "x-order": 20,
+     "x-unit": "s"
+    },
+    "min_hit_ratio": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "fast_conf": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 0.99,
+     "title": "Alert at once above confidence",
+     "x-order": 21
+    },
+    "fast_hits": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "min_area": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "color_gate": {
+     "type": "boolean",
+     "title": "Require flame colours for fire",
+     "x-order": 22
+    },
+    "exclusion_masks": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "minItems": 3
+     }
+    },
+    "clear_s": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 3600,
+     "title": "Ended after nothing seen for",
+     "x-order": 23,
+     "x-unit": "s"
+    },
+    "cooldown_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 86400,
+     "title": "Re-alert cooldown (same place)",
+     "x-order": 24,
+     "x-unit": "s"
+    },
+    "realert_cooldown_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 86400
+    },
+    "severity": {
+     "type": "object",
+     "properties": {
+      "fire": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Fire severity",
+       "x-order": 60,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      },
+      "smoke": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Smoke severity",
+       "x-order": 61,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      }
+     }
+    }
+   }
+  },
+  "defaults": {
+   "version": 1,
+   "fire": {
+    "enabled": true,
+    "enter_conf": 0.5,
+    "keep_conf": 0.3
+   },
+   "smoke": {
+    "enabled": true,
+    "enter_conf": 0.45,
+    "keep_conf": 0.3
+   },
+   "min_persistence_s": 2.0,
+   "min_hit_ratio": 0.6,
+   "fast_conf": 0.85,
+   "fast_hits": 2,
+   "min_area": 0.0005,
+   "color_gate": true,
+   "exclusion_masks": [],
+   "clear_s": 5.0,
+   "cooldown_s": 120.0,
+   "severity": {
+    "fire": "critical",
+    "smoke": "high"
+   }
+  },
+  "overlay_kinds": [
+   "alerts"
+  ],
+  "available": false
+ },
+ {
+  "id": "ppe_safety",
+  "name": "PPE & shop-floor safety",
+  "editor": "ppe",
+  "description": "Checks each person for required protective equipment (helmet, vest, gloves, safety shoes, goggles, mask), and optionally phone use, talking and sleeping.",
+  "required_classes": [
+   "person"
+  ],
+  "typical_fps": 2.0,
+  "needs_spatial_config": false,
+  "caveats": [
+   "Needs a PPE model (YOLOv8 ONNX + class list) installed on this PC; accuracy depends on that model and has to be checked on your own footage.",
+   "People smaller than about 120 px (or cut by the frame edge) are not judged: missing items are only reported when they should be visible.",
+   "Talking and sleeping are low-confidence signals for review; no pose or audio model is used.",
+   "Each person is checked about once a second: many people \u21d2 slower checks."
+  ],
+  "config_schema": {
+   "type": "object",
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "const": 1
+    },
+    "required_items": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "helmet",
+       "vest",
+       "gloves",
+       "shoes",
+       "goggles",
+       "mask"
+      ]
+     },
+     "minItems": 1,
+     "title": "Required protective equipment",
+     "x-order": 1,
+     "x-essential": true,
+     "x-presets": [
+      {
+       "label": "Helmet + vest",
+       "value": [
+        "helmet",
+        "vest"
+       ]
+      },
+      {
+       "label": "Helmet + vest + gloves",
+       "value": [
+        "helmet",
+        "vest",
+        "gloves"
+       ]
+      },
+      {
+       "label": "Helmet + vest + safety shoes",
+       "value": [
+        "helmet",
+        "vest",
+        "shoes"
+       ]
+      },
+      {
+       "label": "Helmet only",
+       "value": [
+        "helmet"
+       ]
+      },
+      {
+       "label": "Vest only",
+       "value": [
+        "vest"
+       ]
+      },
+      {
+       "label": "All six items",
+       "value": [
+        "helmet",
+        "vest",
+        "gloves",
+        "shoes",
+        "goggles",
+        "mask"
+       ]
+      }
+     ]
+    },
+    "min_persistence_s": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 600,
+     "title": "Alert when missing for",
+     "x-order": 2,
+     "x-essential": true,
+     "x-unit": "s"
+    },
+    "schedule": {
+     "type": "object",
+     "properties": {
+      "always": {
+       "type": "boolean"
+      },
+      "windows": {
+       "type": "array"
+      }
+     },
+     "title": "Active hours",
+     "x-order": 3,
+     "x-essential": true,
+     "x-widget": "schedule"
+    },
+    "rules": {
+     "type": "object",
+     "properties": {
+      "ppe": {
+       "type": "boolean",
+       "title": "Check protective equipment",
+       "x-order": 10
+      },
+      "phone_in_hand": {
+       "type": "boolean",
+       "title": "Alert on phone in hand",
+       "x-order": 11
+      },
+      "talking": {
+       "type": "boolean",
+       "title": "Report people standing and talking (low confidence)",
+       "x-order": 12
+      },
+      "sleeping": {
+       "type": "boolean",
+       "title": "Report sleeping / lying people",
+       "x-order": 13
+      }
+     }
+    },
+    "ppe_confidence": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 0.99,
+     "title": "PPE confidence",
+     "x-order": 20
+    },
+    "min_confidence": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 0.99,
+     "title": "Person confidence",
+     "x-order": 21
+    },
+    "min_person_px": {
+     "type": "number",
+     "minimum": 20,
+     "maximum": 2000,
+     "title": "Smallest person judged",
+     "x-order": 22,
+     "x-unit": "px",
+     "description": "Missing items are only reported for people at least this tall."
+    },
+    "clear_s": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 3600,
+     "title": "Ended after compliant for",
+     "x-order": 23,
+     "x-unit": "s"
+    },
+    "realert_cooldown_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 86400,
+     "title": "Re-alert cooldown (same person)",
+     "x-order": 24,
+     "x-unit": "s"
+    },
+    "stage2_interval_s": {
+     "type": "number",
+     "minimum": 0.2,
+     "maximum": 30,
+     "title": "Check each person every",
+     "x-order": 25,
+     "x-unit": "s"
+    },
+    "max_crops_per_frame": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10,
+     "title": "People checked per frame (max)",
+     "x-order": 26
+    },
+    "sleep_after_s": {
+     "type": "number",
+     "minimum": 10,
+     "maximum": 86400,
+     "title": "Sleeping after motionless for",
+     "x-order": 27,
+     "x-unit": "s"
+    },
+    "talk_distance": {
+     "type": "number",
+     "minimum": 0.2,
+     "maximum": 3,
+     "title": "Talking: distance",
+     "x-order": 28,
+     "description": "In person heights, measured between the feet."
+    },
+    "talk_min_s": {
+     "type": "number",
+     "minimum": 5,
+     "maximum": 3600,
+     "title": "Talking: standing together for",
+     "x-order": 29,
+     "x-unit": "s"
+    },
+    "severity": {
+     "type": "object",
+     "properties": {
+      "ppe_missing": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Severity: protective equipment missing",
+       "x-order": 60,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      },
+      "phone_in_hand": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Severity: phone in hand",
+       "x-order": 61,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      },
+      "talking": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Severity: talking",
+       "x-order": 62,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      },
+      "sleeping": {
+       "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+       ],
+       "title": "Severity: sleeping",
+       "x-order": 63,
+       "x-labels": {
+        "info": "Info",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+       }
+      }
+     }
+    },
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "zone_id",
+       "polygon"
+      ],
+      "properties": {
+       "zone_id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "polygon": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "minItems": 3
+       },
+       "required_items": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "helmet",
+          "vest",
+          "gloves",
+          "shoes",
+          "goggles",
+          "mask"
+         ]
+        }
+       },
+       "schedule": {
+        "type": "object",
+        "properties": {
+         "always": {
+          "type": "boolean"
+         },
+         "windows": {
+          "type": "array"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "defaults": {
+   "version": 1,
+   "required_items": [
+    "helmet",
+    "vest"
+   ],
+   "min_persistence_s": 5.0,
+   "schedule": {
+    "always": true,
+    "windows": []
+   },
+   "zones": [],
+   "rules": {
+    "ppe": true,
+    "phone_in_hand": false,
+    "talking": false,
+    "sleeping": false
+   },
+   "severity": {
+    "ppe_missing": "high",
+    "phone_in_hand": "medium",
+    "talking": "info",
+    "sleeping": "medium"
+   },
+   "ppe_confidence": 0.35,
+   "min_confidence": 0.4,
+   "min_person_px": 120,
+   "clear_s": 10.0,
+   "realert_cooldown_s": 300.0,
+   "stage2_interval_s": 1.0,
+   "max_crops_per_frame": 2,
+   "sleep_after_s": 300.0,
+   "talk_distance": 0.8,
+   "talk_min_s": 60.0
+  },
+  "overlay_kinds": [
+   "objects",
+   "alerts"
+  ],
+  "available": false,
+  "unavailable_reason": "PPE model not installed: place the YOLOv8 ONNX as models/ppe.onnx with models/ppe.classes.json (a JSON list of its class names), or set VMS_PPE_MODEL. (no PPE ONNX model found (place ppe.onnx and ppe.classes.json in the models directory, or set VMS_PPE_MODEL))"
+ }
+]

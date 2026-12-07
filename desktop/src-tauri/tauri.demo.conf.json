@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Visio-IT VMS Demo",
+  "identifier": "com.visioit.vms.demo",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Visio-IT VMS Demo",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 640,
+        "center": true,
+        "maximized": true
+      }
+    ]
+  },
+  "bundle": {
+    "targets": ["msi"],
+    "shortDescription": "AI-assisted video monitoring (time-limited demo)",
+    "resources": {
+      "../../dist-desktop/resources/": null,
+      "../../dist-demo/resources/": "app/"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+ "doc": "Person and truck moving parallel, far apart: 0 events.",
+ "start_local": "2026-11-14T10:00:00",
+ "duration": 5,
+ "fps": [
+  2,
+  5,
+  10
+ ],
+ "config": {
+  "classes": {
+   "hazard": [
+    "truck",
+    "bus",
+    "car"
+   ],
+   "protected": [
+    "person"
+   ]
+  },
+  "distance_mode": "relative",
+  "thresholds": {
+   "warning": 2.0,
+   "danger": 1.0
+  },
+  "persistence_s": 0.6,
+  "persistence_frames": 2,
+  "clear_s": 1.0,
+  "clear_margin": 1.15,
+  "min_confidence": 0.4,
+  "cooldown_s": 0,
+  "severity_map": {
+   "warning": "medium",
+   "danger": "critical"
+  }
+ },
+ "script": [
+  {
+   "track": 1,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.1,
+     0.8,
+     0.0
+    ],
+    [
+     0.9,
+     0.8,
+     5.0
+    ]
+   ]
+  },
+  {
+   "track": 2,
+   "class": "truck",
+   "size": [
+    0.15,
+    0.25
+   ],
+   "path": [
+    [
+     0.1,
+     0.2,
+     0.0
+    ],
+    [
+     0.9,
+     0.2,
+     5.0
+    ]
+   ]
+  }
+ ],
+ "expected": []
+}

@@ -1,0 +1,15 @@
+fastapi>=0.115
+python-multipart>=0.0.9         # mobile event upload (multipart/form-data)
+uvicorn[standard]>=0.34
+psutil>=5.9
+httpx>=0.28
+pytest>=8
+numpy>=1.26
+scipy>=1.10                    # ByteTrack association (linear_sum_assignment)
+opencv-python-headless>=4.8
+onnxruntime>=1.17
+ultralytics>=8.3
+websockets>=12
+PyJWT>=2.3                     # sign-in sessions (HS256 JWT)
+tzdata>=2024.1                 # IANA zones on Windows (zoneinfo has no system database there)
+cryptography>=42               # camera passwords encrypted at rest (Fernet)

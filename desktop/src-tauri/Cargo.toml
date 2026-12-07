@@ -1,0 +1,21 @@
+[package]
+name = "visio-it-vms"
+version = "1.2.3"
+description = "Visio-IT VMS — AI-assisted video monitoring"
+authors = ["VisioIT Solutions"]
+license = "Apache-2.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = [] }
+tauri-plugin-single-instance = "2.5"
+serde_json = "1"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"

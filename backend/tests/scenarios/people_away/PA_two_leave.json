@@ -1,0 +1,68 @@
+{
+ "id": "PA_two_leave",
+ "doc": "6 desks; two people leave (15:00 and 18:00 into the day) and come back at 30:00 / 35:00 \u2192 1 event when the 2nd has been away 10 min (\u2248 28:03), ended when the 1st returns (\u2248 30:00 + sit 5 s)",
+ "start_local": "2026-11-16T10:00:00",
+ "duration": 2200,
+ "fps": [
+  1,
+  2
+ ],
+ "noise": true,
+ "config": {
+  "away_after_min": 10,
+  "min_people_away": 2
+ },
+ "people": [
+  {
+   "x": 0.12,
+   "leaves": []
+  },
+  {
+   "x": 0.27,
+   "leaves": [
+    [
+     900,
+     1800
+    ]
+   ]
+  },
+  {
+   "x": 0.42,
+   "leaves": []
+  },
+  {
+   "x": 0.57,
+   "leaves": []
+  },
+  {
+   "x": 0.72,
+   "leaves": [
+    [
+     1080,
+     2100
+    ]
+   ]
+  },
+  {
+   "x": 0.87,
+   "leaves": []
+  }
+ ],
+ "walkers": [],
+ "visitor": null,
+ "occlusion": null,
+ "expected": [
+  {
+   "kind": "created",
+   "earliest_t": 1675,
+   "latest_t": 1700,
+   "people_away": 2
+  },
+  {
+   "kind": "ended",
+   "earliest_t": 1800,
+   "latest_t": 1815
+  }
+ ],
+ "expected_seats": 6
+}

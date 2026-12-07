@@ -1,0 +1,39 @@
+THIRD-PARTY SOFTWARE, MODELS AND DATA SHIPPED WITH VISIO-IT VMS
+Each component keeps its own licence. Full licence texts are available at the linked sources.
+
+AI MODELS
+* YOLOX nano / tiny / s / m / l (ONNX), Megvii-BaseDetection — Apache License 2.0.
+  https://github.com/Megvii-BaseDetection/YOLOX (release 0.1.1rc0)
+* PPE `best` and YOLOv8n models (ONNX and PyTorch), Ultralytics exports — model metadata declares AGPL-3.0.
+  https://ultralytics.com/license
+* Fire and smoke detection uses the built-in colour + motion detector (part of Visio-IT VMS, Apache-2.0); no
+  third-party fire/smoke model is included.
+
+PROGRAMS BUNDLED AS SEPARATE EXECUTABLES
+* FFmpeg 8.1.2 "essentials" build for Windows by Gyan Doshi — GNU GPL v3 (includes libx264, GPL).
+  Build: https://github.com/GyanD/codexffmpeg/releases/tag/8.1.2 · Source: https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
+* MediaMTX v1.21.3, bluenviron — MIT License. https://github.com/bluenviron/mediamtx
+* cloudflared 2026.11.2, Cloudflare — Apache License 2.0 (used only when Remote access is switched on).
+  https://github.com/cloudflare/cloudflared
+
+RUNTIME LIBRARIES
+* ONNX Runtime with DirectML, Microsoft — MIT License. https://github.com/microsoft/onnxruntime
+* DirectML, Microsoft — MIT License. https://github.com/microsoft/DirectML
+* Python, Python Software Foundation — PSF License Agreement. https://www.python.org
+* FastAPI (MIT), Starlette (BSD-3-Clause), Uvicorn (BSD-3-Clause), Pydantic and pydantic-core (MIT), NumPy
+  (BSD-3-Clause), SciPy (BSD-3-Clause), OpenCV / opencv-python-headless (Apache-2.0; its wheel bundles FFmpeg libraries under LGPL-2.1),
+  psutil (BSD-3-Clause), HTTPX and httpcore (BSD-3-Clause), websockets (BSD-3-Clause), AnyIO (MIT), h11 (MIT),
+  idna (BSD-3-Clause), certifi (MPL-2.0), sniffio (MIT/Apache-2.0), typing-extensions (PSF-2.0), annotated-types
+  (MIT), click (BSD-3-Clause), PyJWT (MIT), cryptography (Apache-2.0 / BSD-3-Clause; bundles OpenSSL under
+  the Apache-2.0 licence).
+* PyInstaller bootloader — GPL-2.0 with the PyInstaller bootloader exception (permits use in any application).
+* Next.js (MIT), React and React DOM (MIT), TanStack Query (MIT), Zustand (MIT), Lucide icons (ISC).
+* Tauri (MIT / Apache-2.0). https://tauri.app
+* Microsoft Edge WebView2 Runtime — Microsoft software licence terms (installed by Windows or by this installer, which
+  carries the offline installer).
+* Microsoft Visual C++ Runtime files — Microsoft software licence terms (redistributable, shipped next to the service).
+
+SAMPLE CONTENT
+* Demo camera video "vtest.avi" from the OpenCV samples (https://github.com/opencv/opencv/tree/4.x/samples/data),
+  originally from the PETS 2009 benchmark dataset (University of Reading). Included for demonstration only; remove
+  the Demo camera for production use.

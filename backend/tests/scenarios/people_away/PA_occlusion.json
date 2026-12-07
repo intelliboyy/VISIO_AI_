@@ -1,0 +1,49 @@
+{
+ "id": "PA_occlusion",
+ "doc": "nobody leaves, but seated people are hidden behind monitors (12 s bursts + missed frames) \u2192 no event, still 6 seats",
+ "start_local": "2026-11-16T10:00:00",
+ "duration": 2000,
+ "fps": [
+  1,
+  2
+ ],
+ "noise": true,
+ "config": {
+  "away_after_min": 10,
+  "min_people_away": 2
+ },
+ "people": [
+  {
+   "x": 0.12,
+   "leaves": []
+  },
+  {
+   "x": 0.27,
+   "leaves": []
+  },
+  {
+   "x": 0.42,
+   "leaves": []
+  },
+  {
+   "x": 0.57,
+   "leaves": []
+  },
+  {
+   "x": 0.72,
+   "leaves": []
+  },
+  {
+   "x": 0.87,
+   "leaves": []
+  }
+ ],
+ "walkers": [],
+ "visitor": null,
+ "occlusion": {
+  "every_s": 45,
+  "length_s": 12
+ },
+ "expected": [],
+ "expected_seats": 6
+}

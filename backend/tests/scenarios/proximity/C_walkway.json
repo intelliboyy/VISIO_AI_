@@ -1,0 +1,123 @@
+{
+ "id": "C_walkway",
+ "doc": "spec C_walkway: person inside a pedestrian-only lane while the truck is close \u2192 severities raised one step (high / critical)",
+ "start_local": "2026-11-14T10:00:00",
+ "duration": 8,
+ "fps": [
+  2,
+  5,
+  10
+ ],
+ "noise": true,
+ "config": {
+  "classes": {
+   "hazard": [
+    "truck",
+    "bus",
+    "car"
+   ],
+   "protected": [
+    "person"
+   ]
+  },
+  "distance_mode": "relative",
+  "thresholds": {
+   "warning": 2.0,
+   "danger": 1.0
+  },
+  "persistence_s": 0.6,
+  "persistence_frames": 2,
+  "clear_s": 1.0,
+  "clear_margin": 1.15,
+  "min_confidence": 0.4,
+  "cooldown_s": 10,
+  "severity_map": {
+   "warning": "medium",
+   "danger": "critical"
+  },
+  "risk_zones": [
+   {
+    "zone_id": "WALK-1",
+    "type": "pedestrian_walkway",
+    "polygon": [
+     [
+      0.42,
+      0.8
+     ],
+     [
+      0.62,
+      0.8
+     ],
+     [
+      0.62,
+      1.0
+     ],
+     [
+      0.42,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.5,
+     0.9,
+     0.0
+    ],
+    [
+     0.5,
+     0.9,
+     8.0
+    ]
+   ]
+  },
+  {
+   "track": 2,
+   "class": "truck",
+   "size": [
+    0.15,
+    0.25
+   ],
+   "path": [
+    [
+     0.3,
+     0.9,
+     0.0
+    ],
+    [
+     0.3,
+     0.9,
+     8.0
+    ]
+   ]
+  }
+ ],
+ "expected": [
+  {
+   "level": "warning",
+   "track": 1,
+   "earliest_t": 0.4,
+   "latest_t": 2.0,
+   "severity": "high",
+   "zone_id": "WALK-1"
+  },
+  {
+   "level": "danger",
+   "track": 1,
+   "earliest_t": 0.4,
+   "latest_t": 2.0,
+   "severity": "critical",
+   "zone_id": "WALK-1"
+  }
+ ]
+}

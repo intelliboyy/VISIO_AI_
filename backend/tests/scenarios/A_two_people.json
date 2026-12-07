@@ -1,0 +1,95 @@
+{
+ "doc": "two people enter at different times (no cooldown) \u2192 one event each, attributed to the right person",
+ "config": {
+  "zones": [
+   {
+    "zone_id": "Z1",
+    "name": "Restricted",
+    "polygon": [
+     [
+      0.3,
+      0.4
+     ],
+     [
+      0.7,
+      0.4
+     ],
+     [
+      0.7,
+      0.9
+     ],
+     [
+      0.3,
+      0.9
+     ]
+    ],
+    "target_classes": [
+     "person"
+    ],
+    "dwell_time_s": 5,
+    "realert_cooldown_s": 0,
+    "severity": "high"
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "path": [
+    [
+     0.1,
+     0.6,
+     0
+    ],
+    [
+     0.4,
+     0.6,
+     2
+    ],
+    [
+     0.4,
+     0.6,
+     20
+    ]
+   ]
+  },
+  {
+   "track": 2,
+   "path": [
+    [
+     0.9,
+     0.8,
+     6
+    ],
+    [
+     0.6,
+     0.8,
+     8
+    ],
+    [
+     0.6,
+     0.8,
+     20
+    ]
+   ]
+  }
+ ],
+ "duration": 22,
+ "noise": true,
+ "expected": [
+  {
+   "zone_id": "Z1",
+   "track": 1,
+   "earliest_t": 5.9,
+   "latest_t": 7.5
+  },
+  {
+   "zone_id": "Z1",
+   "track": 2,
+   "earliest_t": 11.9,
+   "latest_t": 13.5
+  }
+ ],
+ "id": "A_two_people",
+ "start_local": "2026-11-11T10:00:00"
+}

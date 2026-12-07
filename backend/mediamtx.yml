@@ -1,0 +1,61 @@
+# MediaMTX v1.21.x config for Visio-IT VMS. Keys not listed use MediaMTX defaults
+# (reference: bin/mediamtx.default.yml). Run:  bin/mediamtx mediamtx.yml
+#
+# Video never passes through Python. Cameras are pulled ONCE by MediaMTX over RTSP/TCP and
+# fanned out (no transcoding) to: browsers (WebRTC/WHEP :8889), snapshots and analytics (RTSP :8554).
+
+logLevel: info
+# Lower queue = lower live-view latency (default 512 buffers seconds of RTP; 128 keeps WHEP/RTSP close to real time).
+writeQueueSize: 128
+
+# --- Auth: MediaMTX asks the backend (app/api_auth.py → /internal/mediamtx-auth) before every publish/read.
+# This machine (ffmpeg publishers, ingest, snapshots, a local browser) is allowed; viewers on other computers need a
+# short-lived stream token of a signed-in user (the player sends it as "Authorization: Bearer"). The control API is
+# excluded (it listens on 127.0.0.1 only, and the backend uses it while starting, before it can answer auth calls).
+authMethod: http
+authHTTPAddress: http://127.0.0.1:8000/api/v1/internal/mediamtx-auth
+authHTTPExclude:
+  - action: api
+  - action: metrics
+  - action: pprof
+
+# --- Playback server: evidence clips are cut from the recording ring buffer (app/evidence.py); this machine only ---
+playback: true
+playbackAddress: 127.0.0.1:9996
+
+# --- Control API (used by the FastAPI backend to provision camera paths) ---
+api: true
+apiAddress: 127.0.0.1:9997
+
+# --- RTSP: TCP only. Avoids UDP loss/reordering on Wi-Fi and the default UDP port :8000,
+#     which would collide with the FastAPI backend. ---
+rtsp: true
+rtspTransports: [tcp]
+rtspAddress: :8554
+
+# --- WebRTC (WHEP) for browsers ---
+webrtc: true
+webrtcAddress: :8889
+webrtcAllowOrigins: ["*"]
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189          # fallback when UDP is blocked
+webrtcIPsFromInterfaces: true
+webrtcHandshakeTimeout: 10s
+webrtcTrackGatherTimeout: 2s
+
+# --- Unused protocols off (less CPU, fewer open ports) ---
+rtmp: false
+hls: false
+srt: false
+moq: false
+
+pathDefaults:
+  record: false
+  rtspTransport: tcp                  # how MediaMTX pulls camera sources
+  overridePublisher: true
+
+paths:
+  # Simulator / local publishers (sim/run_sim.sh, USB ffmpeg publishers).
+  "~^sim-[0-9]+(-sub)?$": {}
+  "~^usb-[0-9]+(-sub)?$": {}
+  # Camera paths (cam-xxx, cam-xxx-sub) are added at runtime through the Control API.

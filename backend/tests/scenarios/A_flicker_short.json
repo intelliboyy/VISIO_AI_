@@ -1,0 +1,80 @@
+{
+ "doc": "detections missing for 1 s mid-dwell (< grace 2 s) \u2192 still 1 event, clock not restarted",
+ "config": {
+  "zones": [
+   {
+    "zone_id": "Z1",
+    "name": "Restricted",
+    "polygon": [
+     [
+      0.3,
+      0.4
+     ],
+     [
+      0.7,
+      0.4
+     ],
+     [
+      0.7,
+      0.9
+     ],
+     [
+      0.3,
+      0.9
+     ]
+    ],
+    "target_classes": [
+     "person"
+    ],
+    "dwell_time_s": 5,
+    "realert_cooldown_s": 60,
+    "severity": "high"
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "path": [
+    [
+     0.1,
+     0.8,
+     0
+    ],
+    [
+     0.5,
+     0.7,
+     4
+    ],
+    [
+     0.5,
+     0.7,
+     16
+    ],
+    [
+     0.9,
+     0.8,
+     20
+    ]
+   ],
+   "gaps": [
+    [
+     3.5,
+     4.5
+    ]
+   ]
+  }
+ ],
+ "duration": 24,
+ "noise": true,
+ "expected": [
+  {
+   "zone_id": "Z1",
+   "track": 1,
+   "earliest_t": 6.5,
+   "latest_t": 8.0
+  }
+ ],
+ "id": "A_flicker_short",
+ "start_local": "2026-11-11T10:00:00"
+}

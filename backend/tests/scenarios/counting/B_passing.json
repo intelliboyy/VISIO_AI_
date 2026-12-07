@@ -1,0 +1,81 @@
+{
+ "id": "B_passing",
+ "doc": "two people pass each other ON the line in opposite directions, 1.5 body widths apart \u2192 IN 1, OUT 1",
+ "config": {
+  "lines": [
+   {
+    "line_id": "L1",
+    "name": "Gate",
+    "p1": [
+     0.05,
+     0.55
+    ],
+    "p2": [
+     0.95,
+     0.55
+    ],
+    "in_direction": "left_to_right",
+    "classes": [
+     "person"
+    ]
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.47,
+     0.25,
+     0
+    ],
+    [
+     0.47,
+     0.85,
+     5
+    ]
+   ]
+  },
+  {
+   "track": 2,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.53,
+     0.85,
+     0
+    ],
+    [
+     0.53,
+     0.25,
+     5
+    ]
+   ]
+  }
+ ],
+ "duration": 7,
+ "noise": true,
+ "start_local": "2026-11-11T10:00:00",
+ "expected_counts": {
+  "L1": {
+   "in": 1,
+   "out": 1,
+   "by_class": {
+    "person": {
+     "in": 1,
+     "out": 1
+    }
+   }
+  }
+ }
+}

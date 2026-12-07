@@ -1,0 +1,93 @@
+{
+ "doc": "large truck: a person at its rear corner is in contact with the footprint (d = 0, centre distance would miss it) \u2192 warning then danger",
+ "start_local": "2026-11-14T10:00:00",
+ "duration": 8,
+ "fps": [
+  2,
+  5,
+  10
+ ],
+ "config": {
+  "classes": {
+   "hazard": [
+    "truck",
+    "bus",
+    "car"
+   ],
+   "protected": [
+    "person"
+   ]
+  },
+  "distance_mode": "relative",
+  "thresholds": {
+   "warning": 2.0,
+   "danger": 1.0
+  },
+  "persistence_s": 0.6,
+  "persistence_frames": 2,
+  "clear_s": 1.0,
+  "clear_margin": 1.15,
+  "min_confidence": 0.4,
+  "cooldown_s": 10,
+  "severity_map": {
+   "warning": "medium",
+   "danger": "critical"
+  }
+ },
+ "script": [
+  {
+   "track": 1,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.31,
+     0.92,
+     0.0
+    ],
+    [
+     0.31,
+     0.92,
+     8.0
+    ]
+   ]
+  },
+  {
+   "track": 2,
+   "class": "truck",
+   "size": [
+    0.4,
+    0.4
+   ],
+   "path": [
+    [
+     0.5,
+     0.7,
+     0.0
+    ],
+    [
+     0.5,
+     0.7,
+     8.0
+    ]
+   ]
+  }
+ ],
+ "expected": [
+  {
+   "level": "warning",
+   "track": 1,
+   "earliest_t": 0.5,
+   "latest_t": 2.0
+  },
+  {
+   "level": "danger",
+   "track": 1,
+   "earliest_t": 0.5,
+   "latest_t": 2.0
+  }
+ ]
+}

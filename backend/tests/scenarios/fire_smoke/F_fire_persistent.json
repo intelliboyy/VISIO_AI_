@@ -1,0 +1,60 @@
+{
+ "doc": "Persistent fire \u2192 1 critical event.",
+ "start_local": "2026-11-14T10:00:00",
+ "duration": 8,
+ "fps": [
+  1,
+  2,
+  5,
+  10
+ ],
+ "config": {
+  "fire": {
+   "enabled": true,
+   "enter_conf": 0.5,
+   "keep_conf": 0.3
+  },
+  "smoke": {
+   "enabled": true,
+   "enter_conf": 0.45,
+   "keep_conf": 0.3
+  },
+  "min_persistence_s": 1.0,
+  "min_hit_ratio": 0.5,
+  "fast_conf": 0.99,
+  "fast_hits": 100,
+  "min_area": 0.0005,
+  "color_gate": true,
+  "exclusion_masks": [],
+  "clear_s": 5.0,
+  "cooldown_s": 0,
+  "severity": {
+   "fire": "critical",
+   "smoke": "high"
+  }
+ },
+ "script": [
+  {
+   "class": "fire",
+   "conf": 0.9,
+   "bbox": [
+    0.46,
+    0.45,
+    0.54,
+    0.55
+   ],
+   "t_start": 0.0,
+   "t_end": 8.0,
+   "feat": {
+    "color_ratio": 0.15
+   }
+  }
+ ],
+ "expected": [
+  {
+   "class": "fire",
+   "earliest_t": 0.5,
+   "latest_t": 3.0
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "doc": "walks exactly along the bottom edge (foot point ON the edge counts as outside) \u2192 0 events",
+ "config": {
+  "zones": [
+   {
+    "zone_id": "Z1",
+    "name": "Restricted",
+    "polygon": [
+     [
+      0.3,
+      0.4
+     ],
+     [
+      0.7,
+      0.4
+     ],
+     [
+      0.7,
+      0.9
+     ],
+     [
+      0.3,
+      0.9
+     ]
+    ],
+    "target_classes": [
+     "person"
+    ],
+    "dwell_time_s": 2,
+    "realert_cooldown_s": 60,
+    "severity": "high"
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "path": [
+    [
+     0.25,
+     0.9,
+     0
+    ],
+    [
+     0.75,
+     0.9,
+     20
+    ]
+   ]
+  }
+ ],
+ "duration": 22,
+ "noise": false,
+ "expected": [],
+ "id": "A_boundary",
+ "start_local": "2026-11-11T10:00:00"
+}

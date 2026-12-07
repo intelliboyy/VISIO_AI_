@@ -1,0 +1,57 @@
+{
+ "doc": "Slow-growing smoke \u2192 1 high event after persistence.",
+ "start_local": "2026-11-14T10:00:00",
+ "duration": 10,
+ "fps": [
+  1,
+  2,
+  5,
+  10
+ ],
+ "config": {
+  "fire": {
+   "enabled": true,
+   "enter_conf": 0.5,
+   "keep_conf": 0.3
+  },
+  "smoke": {
+   "enabled": true,
+   "enter_conf": 0.45,
+   "keep_conf": 0.3
+  },
+  "min_persistence_s": 1.5,
+  "min_hit_ratio": 0.5,
+  "fast_conf": 0.99,
+  "fast_hits": 100,
+  "min_area": 0.0005,
+  "color_gate": true,
+  "exclusion_masks": [],
+  "clear_s": 5.0,
+  "cooldown_s": 0,
+  "severity": {
+   "fire": "critical",
+   "smoke": "high"
+  }
+ },
+ "script": [
+  {
+   "class": "smoke",
+   "conf": 0.8,
+   "bbox": [
+    0.45,
+    0.45,
+    0.55,
+    0.55
+   ],
+   "t_start": 0.0,
+   "t_end": 10.0
+  }
+ ],
+ "expected": [
+  {
+   "class": "smoke",
+   "earliest_t": 1.0,
+   "latest_t": 4.0
+  }
+ ]
+}

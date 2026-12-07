@@ -1,0 +1,66 @@
+/* App shell. Builds on the .vms-app / .topbar / .sidebar rules in globals.css; this file owns the layout contract
+   every page relies on: .main-content is the single scroll area and pages bring their own padding. */
+.vms-app{height:100vh;height:100dvh;min-height:0}
+.main-content{padding:0;overflow:auto;overscroll-behavior:contain}
+.main-content:focus{outline:none}
+.vms-app[data-route="/monitor"]{--statusbar:0px}
+.vms-app[data-route="/monitor"]>.statusbar,.vms-app[data-route="/monitor"]>.help-anchor{display:none}
+.vms-app{--statusbar:28px}
+.vms-app>.sidebar,.vms-app>.main-content{bottom:var(--statusbar)}
+
+.skip-link{position:absolute;left:8px;top:-60px;z-index:120;padding:8px 12px;border-radius:6px;background:var(--accent);color:var(--accent-contrast);font-size:12px}
+.skip-link:focus{top:6px}
+.brand-mark{color:var(--text);text-decoration:none}
+.nav-item{text-decoration:none}
+.topbar .nav-trigger,.nav-scrim{display:none}
+.sidebar-collapsed .sidebar-trigger svg{transform:rotate(180deg)}
+.sidebar-collapsed .sidebar-account{display:none}
+.status-spacer{flex:1}
+.statusbar>span{white-space:nowrap}
+
+.command-section{max-height:min(380px,52vh);overflow:auto}
+.command-section>div>button[aria-selected="true"]{background:var(--surface-2);color:var(--accent)}
+.command-section>div>button{width:100%}
+.command-empty{margin:0;padding:22px 14px;text-align:center;color:var(--text-muted);font-size:12px}
+
+.help-panel{position:fixed;right:15px;bottom:76px;z-index:30;width:min(360px,calc(100vw - 30px));padding:10px 12px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);box-shadow:0 18px 50px #0006}
+.help-panel header{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.help-panel dl{margin:8px 0 0;display:grid;gap:7px}
+.help-panel dl>div{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:11px;color:var(--text-muted)}
+.help-panel dt,.help-panel dd{margin:0}
+.help-panel kbd{padding:2px 5px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);font:11px var(--font-mono,monospace);color:var(--text)}
+
+/* Tablet: icon rail (globals.css hides the labels below 960px). */
+@media(max-width:960px){
+  .vms-app>.main-content{left:64px}
+  .sidebar-account{display:none}
+}
+
+/* Phone: the sidebar becomes a drawer opened from the top bar. */
+@media(max-width:700px){
+  .vms-app>.main-content,.vms-app.sidebar-collapsed>.main-content{left:0;padding:0}
+  .vms-app>.sidebar,.vms-app.sidebar-collapsed>.sidebar{display:flex;width:min(268px,84vw);border-right:1px solid var(--border);overflow:visible;z-index:50;top:44px;bottom:0;transform:translateX(-102%);visibility:hidden;transition:transform .18s ease,visibility .18s}
+  .vms-app.nav-open>.sidebar{transform:none;visibility:visible;box-shadow:14px 0 40px #0007}
+  .vms-app>.sidebar :is(.site-text,.nav-group h2,.nav-item span,.sidebar-system,.sidebar-profile-text){display:revert}
+  .vms-app>.sidebar .nav-item span{display:block}
+  .vms-app>.sidebar .site-selector{justify-content:flex-start;padding:14px}
+  .vms-app>.sidebar .nav-item{justify-content:flex-start;padding:0 12px;height:40px;font-size:13px}
+  .vms-app>.sidebar .sidebar-profile{justify-content:flex-start}
+  .nav-scrim{display:block;position:fixed;inset:44px 0 0;z-index:45;border:0;padding:0;background:rgba(2,5,9,.6)}
+  .topbar .nav-trigger{display:grid}
+  .vms-app .sidebar-trigger{display:none}
+  .brand-mark>span{display:none}
+  .topbar .icon-button{flex:none}
+  .vms-app{--statusbar:26px}
+  .vms-app>.statusbar{height:26px;overflow:hidden}
+  .statusbar>.mock-chip,.statusbar>span:nth-of-type(n+4):not(.status-spacer){display:none}
+}
+
+/* Narrow top bar: the search trigger never wraps; below 1100px it is an icon button */
+.vms-app .command-trigger>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px){
+  .vms-app .command-trigger{width:33px;flex:none;padding:0;justify-content:center;border:0;background:transparent}
+  .vms-app .command-trigger>span,.vms-app .command-trigger>kbd{display:none}
+}
+/* Short screens: give the navigation the height the resource meter would take */
+@media(max-height:760px){.vms-app>.sidebar .sidebar-system{display:none}}

@@ -1,0 +1,26 @@
+{
+  "doc": "Cat-like detection entirely inside person bbox: suppressed (handbag misread).",
+  "start_local": "2026-11-14T10:00:00",
+  "duration": 8,
+  "fps": [2, 5, 10],
+  "config": {
+    "target_classes": ["cat", "dog", "bird"],
+    "class_params": {"cat": {"conf": 0.45, "min_area": 0.0008},
+                     "dog": {"conf": 0.45, "min_area": 0.0010},
+                     "bird": {"conf": 0.30, "min_area": 0.0001}},
+    "presence": {"hits": 2, "window_s": 2.0, "clear_s": 5.0},
+    "cooldown_s": 0,
+    "ignore_zones": [],
+    "zones": [],
+    "suppress_person_overlap": 0.7,
+    "static_suppress_s": 600,
+    "severity": {"cat": "low", "dog": "medium", "bird": "low"}
+  },
+  "script": [
+    {"track": 1, "class": "person", "size": [0.04, 0.15],
+     "path": [[0.5, 0.5, 0.0], [0.5, 0.5, 8.0]]},
+    {"track": 2, "class": "cat", "size": [0.02, 0.03],
+     "path": [[0.5, 0.5, 0.0], [0.5, 0.5, 8.0]]}
+  ],
+  "expected": []
+}

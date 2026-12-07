@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Sentinel Field",
+    "slug": "sentinel-field",
+    "version": "1.0.0",
+    "scheme": "sentinel",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070B14",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#070B14"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.visioit.sentinel"
+    },
+    "android": {
+      "package": "com.visioit.sentinel",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "INTERNET"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#0B1220",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Sentinel Field uses the camera to attach a photo to an incident report.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
+}

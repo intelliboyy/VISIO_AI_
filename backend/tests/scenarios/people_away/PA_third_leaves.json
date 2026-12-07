@@ -1,0 +1,74 @@
+{
+ "id": "PA_third_leaves",
+ "doc": "two leave, then a third during the alert \u2192 created, then updated with 3 people away",
+ "start_local": "2026-11-16T10:00:00",
+ "duration": 1700,
+ "fps": [
+  1,
+  2
+ ],
+ "noise": true,
+ "config": {
+  "away_after_min": 10,
+  "min_people_away": 2
+ },
+ "people": [
+  {
+   "x": 0.12,
+   "leaves": [
+    [
+     600,
+     1800
+    ]
+   ]
+  },
+  {
+   "x": 0.27,
+   "leaves": [
+    [
+     620,
+     1800
+    ]
+   ]
+  },
+  {
+   "x": 0.42,
+   "leaves": [
+    [
+     900,
+     1800
+    ]
+   ]
+  },
+  {
+   "x": 0.57,
+   "leaves": []
+  },
+  {
+   "x": 0.72,
+   "leaves": []
+  },
+  {
+   "x": 0.87,
+   "leaves": []
+  }
+ ],
+ "walkers": [],
+ "visitor": null,
+ "occlusion": null,
+ "expected": [
+  {
+   "kind": "created",
+   "earliest_t": 1215,
+   "latest_t": 1240,
+   "people_away": 2
+  },
+  {
+   "kind": "updated",
+   "earliest_t": 1495,
+   "latest_t": 1520,
+   "people_away": 3
+  }
+ ],
+ "expected_seats": 6
+}

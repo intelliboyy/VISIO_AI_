@@ -1,0 +1,94 @@
+{
+ "doc": "zone cooldown also covers OTHER people: B enters at 20 s and leaves at 50 s, inside A's cooldown \u2192 no event for B",
+ "config": {
+  "zones": [
+   {
+    "zone_id": "Z1",
+    "name": "Restricted",
+    "polygon": [
+     [
+      0.3,
+      0.4
+     ],
+     [
+      0.7,
+      0.4
+     ],
+     [
+      0.7,
+      0.9
+     ],
+     [
+      0.3,
+      0.9
+     ]
+    ],
+    "target_classes": [
+     "person"
+    ],
+    "dwell_time_s": 5,
+    "realert_cooldown_s": 60,
+    "severity": "high"
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "path": [
+    [
+     0.4,
+     0.7,
+     0
+    ],
+    [
+     0.4,
+     0.7,
+     30
+    ],
+    [
+     0.1,
+     0.95,
+     32
+    ]
+   ]
+  },
+  {
+   "track": 2,
+   "path": [
+    [
+     0.95,
+     0.6,
+     18
+    ],
+    [
+     0.6,
+     0.6,
+     20
+    ],
+    [
+     0.6,
+     0.6,
+     50
+    ],
+    [
+     0.95,
+     0.6,
+     52
+    ]
+   ]
+  }
+ ],
+ "duration": 56,
+ "noise": true,
+ "expected": [
+  {
+   "zone_id": "Z1",
+   "track": 1,
+   "earliest_t": 4.5,
+   "latest_t": 6.0
+  }
+ ],
+ "id": "A_cooldown_zone",
+ "start_local": "2026-11-11T10:00:00"
+}

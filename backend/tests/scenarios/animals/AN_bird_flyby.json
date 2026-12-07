@@ -1,0 +1,27 @@
+{
+  "doc": "Bird flyby with fragmented tracks: exactly 1 event despite gaps.",
+  "start_local": "2026-11-14T10:00:00",
+  "duration": 10,
+  "fps": [2, 5, 10],
+  "config": {
+    "target_classes": ["cat", "dog", "bird"],
+    "class_params": {"cat": {"conf": 0.45, "min_area": 0.0008},
+                     "dog": {"conf": 0.45, "min_area": 0.0010},
+                     "bird": {"conf": 0.30, "min_area": 0.0001}},
+    "presence": {"hits": 2, "window_s": 2.0, "clear_s": 5.0},
+    "cooldown_s": 0,
+    "ignore_zones": [],
+    "zones": [],
+    "suppress_person_overlap": 0.7,
+    "static_suppress_s": 600,
+    "severity": {"cat": "low", "dog": "medium", "bird": "low"}
+  },
+  "script": [
+    {"track": 1, "class": "bird", "size": [0.03, 0.04],
+     "path": [[0.5, 0.3, 0.0], [0.5, 0.3, 2.0], [0.5, 0.3, 4.0]],
+     "gaps": [[2.0, 3.0]]}
+  ],
+  "expected": [
+    {"class": "bird", "earliest_t": 0.2, "latest_t": 3.0}
+  ]
+}

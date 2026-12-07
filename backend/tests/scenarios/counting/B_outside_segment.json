@@ -1,0 +1,101 @@
+{
+ "id": "B_outside_segment",
+ "doc": "people pass left and right of a short line (0.3\u20130.7) \u2192 0; one walks through it \u2192 IN 1",
+ "config": {
+  "lines": [
+   {
+    "line_id": "L1",
+    "name": "Gate",
+    "p1": [
+     0.3,
+     0.55
+    ],
+    "p2": [
+     0.7,
+     0.55
+    ],
+    "in_direction": "left_to_right",
+    "classes": [
+     "person"
+    ]
+   }
+  ]
+ },
+ "script": [
+  {
+   "track": 1,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.15,
+     0.3,
+     0
+    ],
+    [
+     0.15,
+     0.8,
+     5
+    ]
+   ]
+  },
+  {
+   "track": 2,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.85,
+     0.8,
+     1
+    ],
+    [
+     0.85,
+     0.3,
+     6
+    ]
+   ]
+  },
+  {
+   "track": 3,
+   "class": "person",
+   "size": [
+    0.04,
+    0.15
+   ],
+   "path": [
+    [
+     0.5,
+     0.3,
+     8
+    ],
+    [
+     0.5,
+     0.8,
+     13
+    ]
+   ]
+  }
+ ],
+ "duration": 15,
+ "noise": true,
+ "start_local": "2026-11-11T10:00:00",
+ "expected_counts": {
+  "L1": {
+   "in": 1,
+   "out": 0,
+   "by_class": {
+    "person": {
+     "in": 1,
+     "out": 0
+    }
+   }
+  }
+ }
+}

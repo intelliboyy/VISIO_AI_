@@ -1,0 +1,50 @@
+{
+ "id": "PA_visitor",
+ "doc": "a visitor sits 2 min at a spare desk and leaves; one real person leaves 20 min (y = 2) \u2192 no event",
+ "start_local": "2026-11-16T10:00:00",
+ "duration": 1900,
+ "fps": [
+  1,
+  2
+ ],
+ "noise": true,
+ "config": {
+  "away_after_min": 10,
+  "min_people_away": 2
+ },
+ "people": [
+  {
+   "x": 0.12,
+   "leaves": []
+  },
+  {
+   "x": 0.27,
+   "leaves": []
+  },
+  {
+   "x": 0.42,
+   "leaves": []
+  },
+  {
+   "x": 0.57,
+   "leaves": [
+    [
+     600,
+     1800
+    ]
+   ]
+  },
+  {
+   "x": 0.72,
+   "leaves": []
+  }
+ ],
+ "walkers": [],
+ "visitor": {
+  "x": 0.87,
+  "from": 300,
+  "to": 420
+ },
+ "occlusion": null,
+ "expected": []
+}

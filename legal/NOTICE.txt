@@ -1,0 +1,29 @@
+Visio-IT VMS
+Copyright 2026 VisioIT Solutions
+
+AI-assisted video monitoring: live cameras, configurable detections (people, vehicles, animals, restricted zones,
+counting, proximity, people away from desks, mobile phone use, inactivity, fire and smoke) and event review, running
+entirely on this computer.
+
+RESPONSIBLE USE AND PRIVACY
+* Use Visio-IT VMS only with cameras and footage you are authorised to monitor, and follow the privacy, data
+  protection, workplace-monitoring and video-surveillance laws that apply where the cameras are installed (for
+  example: signage, informing employees, retention limits, purpose limitation).
+* Detections are automated estimates. Events are for review by a person and can be wrong: never use them as the only
+  basis for decisions about individuals. Fire and smoke alerts are supplementary and never replace certified fire or
+  smoke detectors. Inactivity is not proof of sleeping; a visible phone is not proof of use.
+* Third-party model weights keep their respective upstream licences (see THIRD_PARTY_NOTICES.txt).
+
+WHERE YOUR DATA STAYS
+* Everything runs on this PC. Camera video, events, snapshots and settings are stored in
+  %LOCALAPPDATA%\VisioIT Solutions\Visio-IT VMS.
+* Nothing is sent to a cloud service unless an administrator sets up alerts. E-mail alerts then send event details,
+  with the snapshot if that option is on, through your mail server. WhatsApp alerts send the camera name, time, event
+  type and snapshot through your Whatomate server and WhatsApp (Meta) to the numbers you add.
+* The app's services listen on 127.0.0.1 only: they are not reachable from other computers, unless an administrator
+  switches on Remote access. The phone app can then reach cameras' status and events through a Cloudflare Tunnel, so
+  that traffic (including event pictures) passes through Cloudflare. The PC's temporary address is posted in encrypted
+  form to ntfy.sh so paired phones can find it.
+* Camera passwords are kept in the local data folder and are never shown in full in the interface.
+
+This is prototype software provided "AS IS", without warranties of any kind (see LICENSE.txt).
